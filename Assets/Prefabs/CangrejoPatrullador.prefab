@@ -226,4 +226,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatrullakeCangrejo
   velocidad: 2
-  posicionFinal: {x: 40, y: 1.01}
+  detectorPared: {fileID: 0}
+  detectorSuelo: {fileID: 0}
+  distanciaDeteccion: 0.15
+  capaSuelo:
+    serializedVersion: 2
+    m_Bits: 64

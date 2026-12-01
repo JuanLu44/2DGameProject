@@ -9,7 +9,7 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Trampolin
   - Water
   - UI
   - Suelo
@@ -41,6 +41,9 @@ TagManager:
   m_SortingLayers:
   - name: Background
     uniqueID: 2766579207
+    locked: 0
+  - name: Trampolin
+    uniqueID: 2138355111
     locked: 0
   - name: Default
     uniqueID: 0
