@@ -49,7 +49,13 @@ public class PatrullajeCangrejo : MonoBehaviour
         // Detectar pared.
         if (detectorPared != null)
         {
-            Vector2 origenPared = detectorPared.position;
+            Vector3 origenPared = transform.TransformPoint(
+                new Vector3(
+                    Mathf.Abs(detectorPared.localPosition.x) * direccion,
+                    detectorPared.localPosition.y,
+                    detectorPared.localPosition.z
+                )
+            );
 
             RaycastHit2D pared = Physics2D.Raycast(
                 origenPared,
