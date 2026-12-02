@@ -1,7 +1,8 @@
+
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class PatrullakeCangrejo : MonoBehaviour
+public class PatrullajeCangrejo : MonoBehaviour
 {
     [Header("Movimiento")]
     [SerializeField] private float velocidad = 2f;
@@ -9,13 +10,14 @@ public class PatrullakeCangrejo : MonoBehaviour
     [Header("Detección")]
     [SerializeField] private Transform detectorPared;
     [SerializeField] private Transform detectorSuelo;
-    [SerializeField] private float distanciaDeteccion = 0.15f;
+    [SerializeField] private float distanciaDeteccion = 0.5f;
     [SerializeField] private LayerMask capaSuelo;
 
     private Rigidbody2D fisica;
     private SpriteRenderer renderizador;
 
     private bool movimientoHaciaDerecha = true;
+    private bool puedeGirar = true;
 
     private void Awake()
     {
@@ -39,42 +41,59 @@ public class PatrullakeCangrejo : MonoBehaviour
 
     private void ComprobarObstaculos()
     {
-        Vector2 direccion = movimientoHaciaDerecha
-            ? Vector2.right
-            : Vector2.left;
+        float direccion = movimientoHaciaDerecha ? 1f : -1f;
 
-        bool detectarPared = false;
-        bool detectarBorde = false;
+        bool hayPared = false;
+        bool haySuelo = true;
 
-        // Comprobar pared si tiene detector asignado.
+        // Detectar pared.
         if (detectorPared != null)
         {
+            Vector2 origenPared = detectorPared.position;
+
             RaycastHit2D pared = Physics2D.Raycast(
-                detectorPared.position,
-                direccion,
+                origenPared,
+                new Vector2(direccion, 0f),
                 distanciaDeteccion,
                 capaSuelo
             );
 
-            detectarPared = pared.collider != null;
+            hayPared = pared.collider != null;
         }
 
-        // Comprobar borde si tiene detector asignado.
+        // Detectar suelo delante.
         if (detectorSuelo != null)
         {
+            float posicionX = Mathf.Abs(detectorSuelo.localPosition.x);
+
+            Vector3 origenSuelo = transform.TransformPoint(
+                new Vector3(
+                    posicionX * direccion,
+                    detectorSuelo.localPosition.y,
+                    detectorSuelo.localPosition.z
+                )
+            );
+
             RaycastHit2D suelo = Physics2D.Raycast(
-                detectorSuelo.position,
+                origenSuelo,
                 Vector2.down,
                 distanciaDeteccion,
                 capaSuelo
             );
 
-            detectarBorde = suelo.collider == null;
+            haySuelo = suelo.collider != null;
         }
 
-        if (detectarPared || detectarBorde)
+        bool obstaculo = hayPared || !haySuelo;
+
+        if (obstaculo && puedeGirar)
         {
             movimientoHaciaDerecha = !movimientoHaciaDerecha;
+            puedeGirar = false;
+        }
+        else if (!obstaculo)
+        {
+            puedeGirar = true;
         }
     }
 
@@ -97,32 +116,42 @@ public class PatrullakeCangrejo : MonoBehaviour
         }
         else
         {
-            Debug.LogError("El objeto Player necesita MovimientoJugador en la raíz");
+            Debug.LogError(
+                "El objeto Player necesita MovimientoJugador en la raíz"
+            );
         }
     }
 
     private void OnDrawGizmosSelected()
     {
-        if (detectorPared != null)
-        {
-            Gizmos.color = Color.red;
-            Vector3 direccion = movimientoHaciaDerecha
-                ? Vector3.right
-                : Vector3.left;
-
-            Gizmos.DrawRay(
-                detectorPared.position,
-                direccion * distanciaDeteccion
-            );
-        }
+        float direccion = movimientoHaciaDerecha ? 1f : -1f;
 
         if (detectorSuelo != null)
         {
+            float posicionX = Mathf.Abs(detectorSuelo.localPosition.x);
+
+            Vector3 origen = transform.TransformPoint(
+                new Vector3(
+                    posicionX * direccion,
+                    detectorSuelo.localPosition.y,
+                    detectorSuelo.localPosition.z
+                )
+            );
+
             Gizmos.color = Color.green;
+            Gizmos.DrawRay(
+                origen,
+                Vector3.down * distanciaDeteccion
+            );
+        }
+
+        if (detectorPared != null)
+        {
+            Gizmos.color = Color.red;
 
             Gizmos.DrawRay(
-                detectorSuelo.position,
-                Vector3.down * distanciaDeteccion
+                detectorPared.position,
+                Vector3.right * direccion * distanciaDeteccion
             );
         }
     }

@@ -30407,37 +30407,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &2061054644
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2061054645}
-  m_Layer: 0
-  m_Name: DetectorSuelo
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2061054645
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2061054644}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 803279278}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2102291847
 GameObject:
   m_ObjectHideFlags: 0
@@ -31505,20 +31474,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CangrejoPatrullador
       objectReference: {fileID: 0}
-    - target: {fileID: 6980031602144013566, guid: 00adb3f0f2700fc40bced9eea1442dc0,
-        type: 3}
-      propertyPath: detectorSuelo
-      value: 
-      objectReference: {fileID: 2061054645}
-    - target: {fileID: 6980031602144013566, guid: 00adb3f0f2700fc40bced9eea1442dc0,
-        type: 3}
-      propertyPath: capaSuelo.m_Bits
-      value: 64
-      objectReference: {fileID: 0}
     - target: {fileID: 7025730038991803503, guid: 00adb3f0f2700fc40bced9eea1442dc0,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.86853
+      value: -16.24
       objectReference: {fileID: 0}
     - target: {fileID: 7025730038991803503, guid: 00adb3f0f2700fc40bced9eea1442dc0,
         type: 3}
@@ -31567,11 +31526,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 7025730038991803503, guid: 00adb3f0f2700fc40bced9eea1442dc0,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2061054645}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 00adb3f0f2700fc40bced9eea1442dc0, type: 3}
 --- !u!1001 &8130304897014160422
