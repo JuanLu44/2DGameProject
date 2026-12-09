@@ -58,6 +58,9 @@ public class MovimientoJugador : MonoBehaviour
     private float longitudRayCast = 1.6f;
     private float umbralCarrera = 0.1f;
 
+    private bool tieneLlave = false;
+    public bool TieneLlave => tieneLlave;
+
     private void Awake()
     {
         fisica = GetComponent<Rigidbody2D>();
@@ -329,6 +332,12 @@ public class MovimientoJugador : MonoBehaviour
 
         controlDatosJuego.GuardarResultado(true, puntuacion);
         SceneManager.LoadScene("FinNivel");
+    }
+
+    public void RecogerLlave()
+    {
+        tieneLlave = true;
+        Debug.Log("¡Has conseguido la llave!");
     }
 
 }
