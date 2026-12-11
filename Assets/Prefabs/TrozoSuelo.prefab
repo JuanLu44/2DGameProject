@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 569027964822993966}
   - component: {fileID: 8958471414634815291}
   - component: {fileID: -66271131443657379}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TrozoSuelo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -152,3 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba153a3d993027143b83b07cb1c71334, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlataformaDerrumbable
+  tiempoAviso: 2
+  tiempoOculta: 3
+  colorAviso: {r: 1, g: 0.5, b: 0.2, a: 1}
+  intensidadTemblor: 0.05
