@@ -292,7 +292,18 @@ public class MovimientoJugador : MonoBehaviour
             return;
         }
 
-        Invoke(nameof(HacerVulnerable), segundosInvulnerable);
+    Invoke(nameof(HacerVulnerable), segundosInvulnerable);
+    }
+
+    public void QuitarVidas(int cantidad)
+    {
+        for (int i = 0; i < cantidad; i++)
+        {
+            if (vidas <= 0)
+                break;
+
+            QuitarVida();
+        }
     }
 
     public void DecrementarColeccionables()
